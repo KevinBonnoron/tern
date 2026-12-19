@@ -1,0 +1,246 @@
+/* The per-project section title (the row above each table). Scoped by role
+   so the page's "Worktrees" head, which shares the .sf-t-title
+   style, is left alone. */
+[data-surface*='worktree'] [data-role='proj'] .sf-t-title {
+	font-size: 25px;
+	line-height: 28px;
+}
+
+/* The green worktree count in each project title, bigger than the project
+   name so the number reads as the headline of the section. Scoped to the
+   proj rows, whose only success span is that count. */
+[data-surface*='worktree'] [data-role='proj'] .sf-t-success {
+	font-size: 30px;
+	line-height: 32px;
+	font-weight: 600;
+}
+
+/* Tern writes its own inline grid template. */
+[data-surface*='worktree'] .sf-tbl {
+	grid-template-columns: minmax(90px, 1fr) minmax(90px, 1fr) 40px 40px 40px 40px !important;
+}
+
+[data-surface*='worktree'] .sf-tbl-row .sf-tbl-c:nth-child(5),
+[data-surface*='worktree'] .sf-tbl-row .sf-tbl-c:nth-child(6) {
+	border-left: 1px solid var(--t3, rgba(127, 127, 127, 0.18));
+}
+
+[data-surface='plugin.worktree.console'].sf-main {
+	padding: 0 0 8px;
+}
+
+[data-surface='plugin.worktree.console'].sf-main:has([data-role='worktree.list']) {
+	overflow: hidden;
+}
+
+[data-role='worktree.panel'] {
+	--worktree-inset: 18px;
+}
+
+[data-role='worktree.panel'] > :not([data-role='worktree.header']) {
+	margin-left: var(--worktree-inset);
+	margin-right: var(--worktree-inset);
+}
+
+[data-role='worktree.header'] {
+	flex-shrink: 0;
+	padding: 14px var(--worktree-inset) 10px;
+	border-bottom: 1px solid var(--l2);
+}
+
+[data-role='worktree.heading'] .sf-t-title {
+	font-size: 20px;
+	line-height: 26px;
+}
+
+[data-role='worktree.list'] {
+	flex: 1 1 0px;
+	height: 0;
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+}
+
+[data-role='worktree.list'] .sf-list-scroll.max {
+	flex: 1 1 0px;
+	height: 0;
+	min-height: 0;
+	scrollbar-width: thin;
+	scrollbar-color: var(--t3) transparent;
+}
+
+[data-role='worktree.list']:not(.sf-list),
+[data-role='worktree.list'] .sf-list-scroll.max {
+	padding-right: 12px;
+}
+
+[data-role='worktree.list'] .sf-item,
+[data-role='worktree.list'] .sk-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) fit-content(45%);
+	grid-template-rows: auto auto;
+	gap: 2px 14px;
+	align-content: center;
+	min-height: 46px;
+	height: auto;
+	padding: 6px 12px;
+	border-bottom: 1px solid var(--l2);
+}
+
+[data-role='worktree.list'] .sk-row {
+	grid-template-rows: var(--sf-lh) var(--sf-lh);
+	align-items: center;
+}
+
+[data-role='worktree.list'] .sk-bar {
+	grid-column: 1;
+	grid-row: 1;
+	max-width: min(60%, 240px);
+}
+
+[data-role='worktree.list'] .sk-dot {
+	grid-column: 1;
+	grid-row: 2;
+	width: min(38%, 320px);
+}
+
+[data-role='worktree.list'] .sk-end {
+	grid-column: 2;
+	grid-row: 1 / 3;
+	align-self: center;
+}
+
+[data-role='worktree.list'] [data-role='worktree.repo'] {
+	padding: 10px 12px 4px;
+	border-top: 1px solid var(--t3, rgba(127, 127, 127, 0.18));
+}
+
+[data-role='worktree.list'] [data-role='worktree.repo']:first-child {
+	border-top: 0;
+	padding-top: 4px;
+}
+
+[data-role='worktree.list'] .sf-item.sel {
+	box-shadow: inset 3px 0 var(--accent);
+}
+
+[data-role='worktree.list'] .sf-item-label {
+	grid-column: 1;
+	grid-row: 1;
+	font-weight: 600;
+}
+
+[data-role='worktree.list'] .sf-item-detail {
+	grid-column: 1;
+	grid-row: 2;
+	font-size: 12px;
+	-stencil-ellipsis-at: path;
+}
+
+[data-role='worktree.list'] .sf-item-value {
+	grid-column: 2;
+	grid-row: 1 / 3;
+	align-self: center;
+	max-width: none;
+	font-size: 12px;
+}
+
+[data-role='worktree.dock'] {
+	border-top: 1px solid var(--l2);
+	padding: 8px 14px;
+}
+
+[data-role='worktree.action-placeholder'],
+[data-role='worktree.action-placeholder'] .sk-blk {
+	max-height: 28px;
+}
+
+/* The keycap's 12px line box centers its glyph ~1.5px above the optical
+   center (the label's 18px line box does the opposite), so a geometrically
+   centered cap reads a touch high. Nudge it down by 1px. */
+[data-surface*='worktree'] .sf-kbd {
+	transform: translateY(1px);
+}
+
+/* The overlay body scrolls and clips menus that are positioned outside it. */
+[data-role='worktree.base'] {
+	align-self: stretch;
+	min-width: 0;
+}
+
+[data-role='worktree.base'].open {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+}
+
+[data-role='worktree.base'] .sf-select-btn {
+	align-self: flex-start;
+	max-width: 100%;
+	min-width: 0;
+}
+
+[data-role='worktree.base'] .sf-select-btn.searching {
+	align-self: stretch;
+}
+
+[data-role='worktree.base'] .sf-select-v,
+[data-role='worktree.base'] .sf-select-text {
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	-stencil-ellipsis-at: middle;
+}
+
+[data-role='worktree.base'] .sf-select-text {
+	flex: 1;
+}
+
+[data-role='worktree.base'] .sf-select-menu {
+	position: static !important;
+	width: 100%;
+	max-width: 100%;
+	margin-top: 4px;
+}
+
+[data-role='worktree.base'] .sf-select-opt {
+	min-width: 0;
+}
+
+[data-role='worktree.base'] .sf-select-rows {
+	max-height: min(216px, 30vh);
+}
+
+[data-role='worktree.branches'] .sf-item-label,
+[data-role='worktree.branches'] .sf-item-detail {
+	-stencil-ellipsis-at: middle;
+}
+
+/* The worktree glimpse hides the native chrome; the docked "Open worktrees
+   panel" command is the persistent alternative. Scope every rule through
+   the block's surface so other plugins' glimpses keep their own chrome and
+   dimensions. */
+section.tn-float-card.glimpse:has([data-surface='plugin.worktree.console']) header.tn-head {
+	display: none !important;
+}
+
+section.tn-float-card.glimpse:has([data-surface='plugin.worktree.console']) .tn-gl-grip,
+section.tn-float-card.glimpse:has([data-surface='plugin.worktree.console']) .tn-gl-foot {
+	display: none !important;
+}
+
+section.tn-float-card.glimpse:has([data-surface='plugin.worktree.console']) {
+	top: 24px !important;
+	right: 24px !important;
+	bottom: 24px !important;
+	left: 24px !important;
+	width: min(820px, calc(100vw - 48px)) !important;
+	height: min(640px, calc(100vh - 48px)) !important;
+	margin-top: auto !important;
+	margin-right: auto !important;
+	margin-bottom: auto !important;
+	margin-left: auto !important;
+	overflow: hidden !important;
+	padding: 0 !important;
+}

@@ -1,0 +1,22 @@
+schema = 1
+
+name = "Worktrees"
+id = "worktree"
+version = "0.1.0"
+description = "Browse and drive a git repo's worktrees directly."
+icon = "tree"
+host = "host.luau"
+window = "window.luau"
+styles = ["styles.css"]
+
+[[blocks]]
+id = "console"
+title = "Worktrees"
+icon = "tree"
+
+[[lenses]]
+id = "list"
+match = [
+	"git worktree list",
+	"git worktree list *",
+]

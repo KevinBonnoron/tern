@@ -1,0 +1,15 @@
+schema = 1
+
+name = "Melody"
+id = "melody"
+version = "0.1.0"
+description = "See what Melody Manager is playing and control it."
+icon = "wave"
+host = "host.luau"
+window = "window.luau"
+styles = ["styles.css"]
+
+[[blocks]]
+id = "player"
+title = "Melody"
+icon = "wave"
